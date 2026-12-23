@@ -3,26 +3,23 @@ name = "jeanpaulstartui"
 dynamic = ["version"]
 description = "Ceci n'est pas un pipe"
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = "==3.9.10"
 dependencies = [
     "loguru~=0.7.3",
     "markupsafe~=3.0.3",
     "packaging~=26.3",
-    "pyside6~=6.11.2",
+    "pyside6>=6.9.3,<6.10.0; sys_platform == 'linux'",
+    "pyside6>=6.9.3; sys_platform != 'linux'",
     "pyyaml~=6.0.3",
-    "jeanpaulstart~=2.3.0"
+    "jeanpaulstart~=2.4.0"
 ]
 
-
 [[tool.uv.index]]
-name = "local"
-url = "http://127.0.0.1:8080/simple"
-
-[tool.uv.sources]
-jeanpaulstart = { index = "local" }
+name = "wizzard"
+url = "http://dockerquad.prs.vfx.int:27036/simple"
 
 [tool.uv]
-allow-insecure-host = ["127.0.0.1"]
+allow-insecure-host = ["dockerquad.prs.vfx.int:27036"]
 
 [build-system]
 requires = ["setuptools>=68", "wheel"]
